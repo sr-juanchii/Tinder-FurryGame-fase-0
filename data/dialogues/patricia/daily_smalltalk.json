@@ -1,0 +1,43 @@
+{
+	"_comment": "Daily follow-up dialogue for Patricia in hub.",
+	"sequence_id": "daily_smalltalk_patricia",
+	"character_id": "patricia",
+	"lines": [
+		{
+			"speaker": "Patricia",
+			"text": "Back again? Perfect timing."
+		},
+		{
+			"speaker": "you",
+			"text": "Pick one response.",
+			"choices": [
+				{
+					"id": "paty_join",
+					"text": "I came to hang out with you.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Patricia smiles with confidence."}
+					]
+				},
+				{
+					"id": "paty_short",
+					"text": "Just passing through the hub.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Patricia keeps the chat light."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Patricia",
+			"text": "Then you picked the right person.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Patricia",
+			"text": "No problem. Call me if you need company.",
+			"next_line": "end"
+		}
+	]
+}

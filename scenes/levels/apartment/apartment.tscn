@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://djfcqq477robw"]
+
+[ext_resource type="Script" uid="uid://dhnax0nmhsu7e" path="res://scenes/levels/apartment/apartment.gd" id="1_28dh5"]
+[ext_resource type="Texture2D" uid="uid://cbj8jkcxky0hq" path="res://assets/sprites/environment/apartment/BG01 (1).png" id="2_28dh5"]
+[ext_resource type="Texture2D" uid="uid://duoyqe0mnywr7" path="res://assets/sprites/environment/apartment/BG01 (2).png" id="3_gdxlg"]
+[ext_resource type="Texture2D" uid="uid://duqdcku2pegsq" path="res://assets/sprites/environment/apartment/BG01 (3).png" id="4_4r8ey"]
+[ext_resource type="Texture2D" uid="uid://b3u6lbkpytvop" path="res://assets/sprites/environment/apartment/BG01 (5).png" id="6_bfvle"]
+[ext_resource type="PackedScene" uid="uid://bfu1n3ijl0vk1" path="res://entities/player/player.tscn" id="7_bfvle"]
+[ext_resource type="Texture2D" uid="uid://dws8i3egb2ywf" path="res://assets/sprites/environment/apartment/BG01 (6).png" id="7_d76eu"]
+[ext_resource type="PackedScene" uid="uid://dt02sxwjf236k" path="res://scenes/levels/apartment/apartment_door.tscn" id="8_rb0in"]
+[ext_resource type="PackedScene" uid="uid://dhh7fjwsya6gk" path="res://scenes/levels/apartment/apartment_elevator.tscn" id="9_0iwkh"]
+[ext_resource type="Script" uid="uid://d3g0dc2q7ap7m" path="res://components/camera/camera_follow_2d.gd" id="10_camera_follow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_038et"]
+size = Vector2(32, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ua21c"]
+size = Vector2(32, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28dh5"]
+size = Vector2(68, 58)
+
+[sub_resource type="Gradient" id="Gradient_28dh5"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.96, 0.82, 1, 0.57, 0.49, 0.35, 0.58, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gdxlg"]
+gradient = SubResource("Gradient_28dh5")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gdxlg"]
+size = Vector2(50, 349)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r8ey"]
+size = Vector2(59, 348)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64nc8"]
+size = Vector2(586.5, 8)
+
+[node name="Node2D" type="Node2D" unique_id=108155607 groups=["isPausable"]]
+texture_filter = 1
+script = ExtResource("1_28dh5")
+
+[node name="Environment" type="Node2D" parent="." unique_id=782401565]
+
+[node name="BackgroundLayer01" type="Sprite2D" parent="Environment" unique_id=990276196]
+texture = ExtResource("2_28dh5")
+centered = false
+
+[node name="BackgroundLayer02" type="Sprite2D" parent="Environment" unique_id=231167748]
+texture = ExtResource("3_gdxlg")
+centered = false
+
+[node name="BackgroundLayer03" type="Sprite2D" parent="Environment" unique_id=516504146]
+texture = ExtResource("4_4r8ey")
+centered = false
+
+[node name="ForegroundTriggerArea" type="Area2D" parent="Environment" unique_id=1178272100]
+visible = false
+collision_layer = 32
+collision_mask = 2
+
+[node name="DoorwayTrigger01" type="CollisionShape2D" parent="Environment/ForegroundTriggerArea" unique_id=182440745]
+position = Vector2(262, 209)
+shape = SubResource("RectangleShape2D_038et")
+
+[node name="DoorwayTrigger02" type="CollisionShape2D" parent="Environment/ForegroundTriggerArea" unique_id=511102064]
+position = Vector2(115, 208.5)
+shape = SubResource("RectangleShape2D_ua21c")
+
+[node name="DoorwayTrigger03" type="CollisionShape2D" parent="Environment/ForegroundTriggerArea" unique_id=2132471280]
+position = Vector2(513, 206)
+shape = SubResource("RectangleShape2D_28dh5")
+
+[node name="ApartmentDoorLeft" parent="Environment" unique_id=1921244965 instance=ExtResource("8_rb0in")]
+position = Vector2(115, 203)
+
+[node name="ApartmentDoorRight" parent="Environment" unique_id=2073540247 instance=ExtResource("8_rb0in")]
+position = Vector2(262, 203)
+
+[node name="ApartmentElevator" parent="Environment" unique_id=2116408093 instance=ExtResource("9_0iwkh")]
+position = Vector2(504, 204)
+
+[node name="LightingRig" type="Node2D" parent="." unique_id=2085578475]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="LightingRig" unique_id=108113639]
+color = Color(0.16, 0.18, 0.22, 1)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="LightingRig" unique_id=903046416]
+rotation = -1.5707964
+color = Color(0.74, 0.82, 0.94, 1)
+energy = 0.22
+
+[node name="PointLight2D" type="PointLight2D" parent="LightingRig" unique_id=2086263019]
+position = Vector2(115, 186)
+scale = Vector2(4.9, 0.9)
+color = Color(1, 0.9, 0.67, 1)
+energy = 0.62
+texture = SubResource("GradientTexture2D_gdxlg")
+texture_scale = 1.35
+
+[node name="PointLight2D2" type="PointLight2D" parent="LightingRig" unique_id=674919537]
+position = Vector2(262, 186)
+scale = Vector2(4.9, 0.9)
+color = Color(0.98, 0.87, 0.64, 1)
+energy = 0.58
+texture = SubResource("GradientTexture2D_gdxlg")
+texture_scale = 1.3
+
+[node name="PointLight2D3" type="PointLight2D" parent="LightingRig" unique_id=1418682818]
+position = Vector2(504, 188)
+scale = Vector2(4.2, 0.82)
+color = Color(0.93, 0.89, 0.76, 1)
+energy = 0.42
+texture = SubResource("GradientTexture2D_gdxlg")
+texture_scale = 1.15
+
+[node name="PointLight2D4" type="PointLight2D" parent="LightingRig" unique_id=304395406]
+position = Vector2(340, 220)
+scale = Vector2(3.2, 0.7)
+color = Color(0.58, 0.66, 0.82, 1)
+energy = 0.24
+texture = SubResource("GradientTexture2D_gdxlg")
+texture_scale = 1.3
+
+[node name="CollisionBounds" type="Node2D" parent="." unique_id=1094131747]
+
+[node name="Walls" type="StaticBody2D" parent="CollisionBounds" unique_id=379832980]
+position = Vector2(11, 11)
+collision_mask = 2
+
+[node name="WallCollisionLeft" type="CollisionShape2D" parent="CollisionBounds/Walls" unique_id=1126650697]
+position = Vector2(14, 164.5)
+shape = SubResource("RectangleShape2D_gdxlg")
+
+[node name="WallCollisionRight" type="CollisionShape2D" parent="CollisionBounds/Walls" unique_id=868029257]
+position = Vector2(609.5, 164)
+shape = SubResource("RectangleShape2D_4r8ey")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1006474022]
+position = Vector2(341, 271)
+collision_mask = 2
+
+[node name="FloorBase" type="Sprite2D" parent="Floor" unique_id=357534554]
+position = Vector2(-21.000025, -96)
+scale = Vector2(0.9937499, 1)
+texture = ExtResource("7_d76eu")
+
+[node name="FloorFrontTrim" type="Sprite2D" parent="Floor/FloorBase" unique_id=1501349012]
+z_index = 1
+position = Vector2(17.50632, 65.00746)
+scale = Vector2(1.018, 1.002)
+texture = ExtResource("6_bfvle")
+region_enabled = true
+region_rect = Rect2(42, 235, 598, 9)
+
+[node name="FloorCollision" type="CollisionShape2D" parent="Floor" unique_id=1898202293]
+position = Vector2(-24, -30)
+shape = SubResource("RectangleShape2D_64nc8")
+
+[node name="Player" parent="." unique_id=1352952468 instance=ExtResource("7_bfvle")]
+z_index = 2
+position = Vector2(318, 234)
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=767540715]
+script = ExtResource("10_camera_follow")
+target_path = NodePath("../Player")
+level_right = 640.0
+level_bottom = 360.0
+deadzone_half_width = 48.0
+look_ahead_distance = 64.0
+
+[connection signal="area_entered" from="Environment/ForegroundTriggerArea" to="." method="_on_foreground_trigger_area_entered"]
+[connection signal="area_exited" from="Environment/ForegroundTriggerArea" to="." method="_on_foreground_trigger_area_exited"]

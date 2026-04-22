@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://2e7kq7txbm1h"]
+
+[ext_resource type="Script" uid="uid://xw808igbswu4" path="res://scenes/ui/hud/hud.gd" id="1_hud"]
+[ext_resource type="FontFile" uid="uid://bllbt7etgrnfx" path="res://assets/fonts/echotun.otf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0, 0, 0, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="Control" unique_id=715497326]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=1169931016]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = 55.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="TimeLabel" type="Label" parent="TopBar" unique_id=1807711080]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "08:00"
+
+[node name="Separator" type="Control" parent="TopBar" unique_id=1445528997]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="TopBar" unique_id=673284951]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "Day 1"
+
+[node name="InteractionPrompt" type="PanelContainer" parent="." unique_id=60674536]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -110.0
+offset_right = 150.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="PromptLabel" type="Label" parent="InteractionPrompt" unique_id=1972073212]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.7, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "[E] Talk"
+horizontal_alignment = 1
+
+[node name="NotificationContainer" type="VBoxContainer" parent="." unique_id=465517478]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = 400.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StateDebugLabel" type="Label" parent="." unique_id=1613341065]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 400.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 0, 0.5)
+theme_override_font_sizes/font_size = 14

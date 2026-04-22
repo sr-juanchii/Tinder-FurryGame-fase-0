@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://4g4eqcxc730v"]
+
+[ext_resource type="Script" uid="uid://ccpna2fl6wm8g" path="res://scenes/ui/dialogue/dialogue_ui.gd" id="1_dialogue"]
+[ext_resource type="FontFile" uid="uid://bllbt7etgrnfx" path="res://assets/fonts/echotun.otf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue_panel"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.02, 0.04, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16, 0.66, 0.58, 0.92)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_splash_frame"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.11, 0.15, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.29, 0.55, 0.58, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_speaker_frame"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.08, 0.33, 0.31, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.83, 0.77, 0.92)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_text_frame"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.08, 0.11, 0.17, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.34, 0.44, 0.92)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="DialogueUI" type="Control" unique_id=393814324]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_dialogue")
+
+[node name="DialoguePanel" type="PanelContainer" parent="." unique_id=1747801947]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -700.0
+offset_top = -392.0
+offset_right = 700.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue_panel")
+
+[node name="Margin" type="MarginContainer" parent="DialoguePanel" unique_id=515950677]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="Body" type="HBoxContainer" parent="DialoguePanel/Margin" unique_id=1304803684]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="SplashFrame" type="PanelContainer" parent="DialoguePanel/Margin/Body" unique_id=721049295]
+visible = false
+custom_minimum_size = Vector2(286, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_splash_frame")
+
+[node name="SplashContent" type="Control" parent="DialoguePanel/Margin/Body/SplashFrame" unique_id=1829053413]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SplashArt" type="TextureRect" parent="DialoguePanel/Margin/Body/SplashFrame/SplashContent" unique_id=195424919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FallbackLabel" type="Label" parent="DialoguePanel/Margin/Body/SplashFrame/SplashContent" unique_id=64253710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(0.74, 0.82, 0.88, 0.78)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "No Splash Art"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueColumn" type="VBoxContainer" parent="DialoguePanel/Margin/Body" unique_id=729004155]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="SpeakerFrame" type="PanelContainer" parent="DialoguePanel/Margin/Body/DialogueColumn" unique_id=2106091996]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_speaker_frame")
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/Margin/Body/DialogueColumn/SpeakerFrame" unique_id=1760588162]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 1, 0.91, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+text = "speaker"
+
+[node name="TextFrame" type="PanelContainer" parent="DialoguePanel/Margin/Body/DialogueColumn" unique_id=1128712068]
+custom_minimum_size = Vector2(0, 154)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_text_frame")
+
+[node name="DialogueTextLabel" type="Label" parent="DialoguePanel/Margin/Body/DialogueColumn/TextFrame" unique_id=1747353325]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 0.95)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 23
+text = "dialogue line"
+autowrap_mode = 3
+
+[node name="ContinueHintLabel" type="Label" parent="DialoguePanel/Margin/Body/DialogueColumn" unique_id=665649859]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.88, 0.86, 0.82)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+text = "[Space / E / Click] continue"
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="DialoguePanel/Margin/Body/DialogueColumn" unique_id=2137630007]
+layout_mode = 2
+theme_override_constants/separation = 8

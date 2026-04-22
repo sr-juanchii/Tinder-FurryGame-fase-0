@@ -1,0 +1,43 @@
+{
+	"_comment": "Hub base dialogue for Patricia.",
+	"sequence_id": "greeting_patricia",
+	"character_id": "patricia",
+	"lines": [
+		{
+			"speaker": "Patricia",
+			"text": "Hi. You look like you are learning the place fast."
+		},
+		{
+			"speaker": "you",
+			"text": "What do you say?",
+			"choices": [
+				{
+					"id": "paty_confident",
+					"text": "Only because I have a great guide.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Patricia laughs. Good answer."}
+					]
+				},
+				{
+					"id": "paty_plain",
+					"text": "I am still figuring things out.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Patricia offers to help."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Patricia",
+			"text": "Then stick close. I know all the best spots.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Patricia",
+			"text": "That is okay. We can explore together sometime.",
+			"next_line": "end"
+		}
+	]
+}

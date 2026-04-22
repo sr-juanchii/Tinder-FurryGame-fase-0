@@ -1,0 +1,45 @@
+{
+	"_comment": "Datos base de personajes. Se implementa en FASE 4.",
+	"characters": [
+		{
+			"id": "gwendoline",
+			"name": "Gwendoline (Gwen)",
+			"description": "",
+			"initial_stats": {
+				"energy": 100,
+				"patience": 100,
+				"mood": 86
+			}
+		},
+		{
+			"id": "patricia",
+			"name": "Patricia (Paty)",
+			"description": "",
+			"initial_stats": {
+				"energy": 100,
+				"patience": 88,
+				"mood": 74
+			}
+		},
+		{
+			"id": "stephanie",
+			"name": "Stephanie",
+			"description": "",
+			"initial_stats": {
+				"energy": 100,
+				"patience": 92,
+				"mood": 58
+			}
+		},
+		{
+			"id": "ericka",
+			"name": "Ericka",
+			"description": "",
+			"initial_stats": {
+				"energy": 100,
+				"patience": 95,
+				"mood": 80
+			}
+		}
+	]
+}

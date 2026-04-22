@@ -1,0 +1,43 @@
+{
+	"_comment": "Hub base dialogue for Gwendoline.",
+	"sequence_id": "greeting_gwendoline",
+	"character_id": "gwendoline",
+	"lines": [
+		{
+			"speaker": "Gwendoline",
+			"text": "Hey there. Welcome to the hub."
+		},
+		{
+			"speaker": "you",
+			"text": "How do you answer?",
+			"choices": [
+				{
+					"id": "gwen_friendly",
+					"text": "Nice to see you, Gwen.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Gwendoline lights up."}
+					]
+				},
+				{
+					"id": "gwen_busy",
+					"text": "I am in a hurry, maybe later.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Gwendoline nods and smiles."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Gwendoline",
+			"text": "I am glad you came by. Let us talk again soon.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Gwendoline",
+			"text": "No pressure. Catch you around.",
+			"next_line": "end"
+		}
+	]
+}

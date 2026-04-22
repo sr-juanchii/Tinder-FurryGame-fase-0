@@ -1,0 +1,43 @@
+{
+	"_comment": "Hub base dialogue for Ericka.",
+	"sequence_id": "greeting_ericka",
+	"character_id": "ericka",
+	"lines": [
+		{
+			"speaker": "Ericka",
+			"text": "There you are. I was about to start a lap around the plaza."
+		},
+		{
+			"speaker": "you",
+			"text": "How do you reply?",
+			"choices": [
+				{
+					"id": "ericka_active",
+					"text": "Count me in, I can keep up.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Ericka looks excited."}
+					]
+				},
+				{
+					"id": "ericka_chill",
+					"text": "Maybe after we chat for a minute.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Ericka slows down and listens."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Ericka",
+			"text": "Perfect. Let us make it fun.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Ericka",
+			"text": "Deal. I can do both: talk and move.",
+			"next_line": "end"
+		}
+	]
+}

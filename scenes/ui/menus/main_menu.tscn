@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://c5v7vwjdyv8lj"]
+
+[ext_resource type="Script" uid="uid://t7eh220aqjuu" path="res://scenes/ui/menus/main_menu.gd" id="1_whicr"]
+[ext_resource type="Shader" uid="uid://qb6c1w3i2h2m" path="res://assets/shaders/background.gdshader" id="2_ct055"]
+[ext_resource type="Texture2D" uid="uid://naxj2fwxj5tb" path="res://MENU.png" id="3_whicr"]
+[ext_resource type="Texture2D" uid="uid://cjb8xbkshlmmy" path="res://uimenu_FORM-R.png" id="4_ct055"]
+[ext_resource type="FontFile" uid="uid://bllbt7etgrnfx" path="res://assets/fonts/echotun.otf" id="5_oj1oe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ct055"]
+shader = ExtResource("2_ct055")
+shader_parameter/speed = 0.01
+shader_parameter/scale = 1.0
+shader_parameter/distortion = 10.0
+shader_parameter/lines = 1.0
+shader_parameter/contrast = 5.0
+shader_parameter/tilt = 0.0
+shader_parameter/auto_rotate = true
+shader_parameter/rotation_speed = 0.0150001432125002
+shader_parameter/effect_scale = Vector2(1, 1)
+shader_parameter/effect_offset = Vector2(0, 0)
+shader_parameter/opacity = 1.0
+shader_parameter/color_dark = Color(0, 0.03248057, 0.09035546, 1)
+shader_parameter/color_mid = Color(0.0012507979, 0.20728478, 0.23830348, 1)
+shader_parameter/color_light = Color(0, 0.45303905, 0.30537504, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[node name="MainMenu" type="Control" unique_id=1951212665]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_whicr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1063393562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panels" type="Control" parent="." unique_id=115430224]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftPanel" type="TextureRect" parent="Panels" unique_id=2036181850]
+material = SubResource("ShaderMaterial_ct055")
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.301
+anchor_bottom = 1.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_whicr")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="RightPanel" type="TextureRect" parent="Panels" unique_id=184747239]
+material = SubResource("ShaderMaterial_ct055")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.907
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_ct055")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ContentMargin" type="MarginContainer" parent="." unique_id=1747841071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 55
+
+[node name="ContentVBox" type="VBoxContainer" parent="ContentMargin" unique_id=180768370]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="ContentMargin/ContentVBox" unique_id=1036160838]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 80
+text = "Furder."
+
+[node name="MiddleSpacer" type="Control" parent="ContentMargin/ContentVBox" unique_id=1744936886]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ButtonsBox" type="VBoxContainer" parent="ContentMargin/ContentVBox" unique_id=1292201350]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NewGameButton" type="Button" parent="ContentMargin/ContentVBox/ButtonsBox" unique_id=396868414]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_focus_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(0.3, 0.8, 0.55, 1)
+theme_override_colors/font_hover_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.5)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "new game"
+flat = true
+alignment = 0
+
+[node name="LoadButton" type="Button" parent="ContentMargin/ContentVBox/ButtonsBox" unique_id=330909135]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_focus_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(0.3, 0.8, 0.55, 1)
+theme_override_colors/font_hover_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.5)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "load"
+flat = true
+alignment = 0
+
+[node name="GalleryButton" type="Button" parent="ContentMargin/ContentVBox/ButtonsBox" unique_id=595880358]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_focus_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(0.3, 0.8, 0.55, 1)
+theme_override_colors/font_hover_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.5)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "gallery"
+flat = true
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="ContentMargin/ContentVBox/ButtonsBox" unique_id=461120844]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_focus_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(0.3, 0.8, 0.55, 1)
+theme_override_colors/font_hover_color = Color(0.78, 1, 0.9, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.5)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "settings"
+flat = true
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="ContentMargin/ContentVBox/ButtonsBox" unique_id=1230965074]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 0.85)
+theme_override_colors/font_focus_color = Color(1, 0.6, 0.6, 1)
+theme_override_colors/font_pressed_color = Color(0.8, 0.3, 0.3, 1)
+theme_override_colors/font_hover_color = Color(1, 0.6, 0.6, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.5)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_btn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "quit"
+flat = true
+alignment = 0
+
+[node name="VersionMargin" type="MarginContainer" parent="." unique_id=987266955]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 50.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 15
+
+[node name="VersionLabel" type="Label" parent="VersionMargin" unique_id=1944771319]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_oj1oe")
+theme_override_font_sizes/font_size = 40
+text = "v0.1.0"
+horizontal_alignment = 2

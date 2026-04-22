@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dhh7fjwsya6gk"]
+
+[ext_resource type="Script" uid="uid://fu41moqimqcf" path="res://scenes/levels/apartment/elevator.gd" id="1_elevator_script"]
+[ext_resource type="Texture2D" uid="uid://du3h7whhsb4sh" path="res://assets/sprites/environment/apartment/animations/ascensor1.png" id="2_elevator_1"]
+[ext_resource type="Texture2D" uid="uid://bvq36l2q20efg" path="res://assets/sprites/environment/apartment/animations/ascensor2.png" id="3_elevator_2"]
+[ext_resource type="Texture2D" uid="uid://cf7pd1ghswogy" path="res://assets/sprites/environment/apartment/animations/ascensor3.png" id="4_elevator_3"]
+[ext_resource type="Texture2D" uid="uid://dgqblx5ef1bs4" path="res://assets/sprites/environment/apartment/animations/ascensor4.png" id="5_elevator_4"]
+[ext_resource type="Texture2D" uid="uid://bgssg4urg1syb" path="res://assets/sprites/environment/apartment/animations/ascensor5.png" id="6_elevator_5"]
+[ext_resource type="Texture2D" uid="uid://cs03ej6hvcwud" path="res://assets/sprites/environment/apartment/animations/ascensor6.png" id="7_elevator_6"]
+[ext_resource type="Texture2D" uid="uid://dad0imahef8y1" path="res://assets/sprites/environment/apartment/animations/ascensor7.png" id="8_elevator_7"]
+[ext_resource type="Texture2D" uid="uid://codv2pdjx5pd5" path="res://assets/sprites/environment/apartment/animations/ascensor8.png" id="9_elevator_8"]
+[ext_resource type="Texture2D" uid="uid://cegfvv426rv33" path="res://assets/sprites/environment/apartment/animations/ascensor9.png" id="10_elevator_9"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_apartment_elevator"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_elevator_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_elevator_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_elevator_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_elevator_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_elevator_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_elevator_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_elevator_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_elevator_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_elevator_1")
+}],
+"loop": false,
+"name": &"closedelevator",
+"speed": 14.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_elevator_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_elevator_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_elevator_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_elevator_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_elevator_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_elevator_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_elevator_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_elevator_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_elevator_9")
+}],
+"loop": false,
+"name": &"openelevator",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apartment_elevator"]
+size = Vector2(102, 64)
+
+[node name="Elevator" type="Area2D" unique_id=1961108434 node_paths=PackedStringArray("Elevator_Animation") groups=["puertas"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_elevator_script")
+Elevator_Animation = NodePath("Elevator_Animation")
+
+[node name="Elevator_Animation" type="AnimatedSprite2D" parent="." unique_id=1138475576]
+sprite_frames = SubResource("SpriteFrames_apartment_elevator")
+animation = &"closedelevator"
+frame = 8
+
+[node name="CollisionDoor" type="CollisionShape2D" parent="." unique_id=1069229397]
+shape = SubResource("RectangleShape2D_apartment_elevator")
+debug_color = Color(0.39215687, 0.11372549, 1, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

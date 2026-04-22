@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cm8q8x3smykkx"]
+
+[ext_resource type="Script" uid="uid://blv16yxinsv4l" path="res://scenes/levels/hub/game_hub.gd" id="1_hub"]
+[ext_resource type="PackedScene" uid="uid://bfu1n3ijl0vk1" path="res://entities/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://2e7kq7txbm1h" path="res://scenes/ui/hud/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" uid="uid://qp6wi5pgddy5" path="res://scenes/ui/menus/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Texture2D" uid="uid://dr3nbuddt5m8g" path="res://gwen.png" id="5_7wtdq"]
+[ext_resource type="PackedScene" uid="uid://4g4eqcxc730v" path="res://scenes/ui/dialogue/dialogue_ui.tscn" id="5_dialogue"]
+[ext_resource type="Texture2D" uid="uid://ci2myjcrcabv2" path="res://patty.png" id="6_chawn"]
+[ext_resource type="PackedScene" path="res://entities/npcs/npc_base.tscn" id="6_npc"]
+[ext_resource type="PackedScene" uid="uid://dt02sxwjf236k" path="res://scenes/levels/apartment/apartment_door.tscn" id="7_apartment_door"]
+[ext_resource type="Texture2D" uid="uid://0mrwd2ptw0kd" path="res://erica.png" id="7_nhrjc"]
+[ext_resource type="Script" uid="uid://d3g0dc2q7ap7m" path="res://components/camera/camera_follow_2d.gd" id="8_camera_follow"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_ground"]
+size = Vector2(3200, 64)
+
+[node name="GameHub" type="Node2D" unique_id=1492255382]
+script = ExtResource("1_hub")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1961193207]
+layer = -1
+
+[node name="World" type="Node2D" parent="." unique_id=1685961322]
+
+[node name="Backdrop" type="Node2D" parent="World" unique_id=1313731429]
+z_index = -20
+
+[node name="SkyColor" type="ColorRect" parent="World/Backdrop" unique_id=1686273898]
+offset_right = 3200.0
+offset_bottom = 1080.0
+color = Color(0.09, 0.12, 0.19, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="HorizonBand" type="ColorRect" parent="World/Backdrop" unique_id=1964520643]
+offset_top = 420.0
+offset_right = 3200.0
+offset_bottom = 900.0
+color = Color(0.12, 0.14, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BlockLeft" type="ColorRect" parent="World/Backdrop" unique_id=36179544]
+offset_left = 160.0
+offset_top = 610.0
+offset_right = 740.0
+offset_bottom = 950.0
+color = Color(0.17, 0.16, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BlockCenter" type="ColorRect" parent="World/Backdrop" unique_id=1115719380]
+offset_left = 1180.0
+offset_top = 540.0
+offset_right = 1980.0
+offset_bottom = 950.0
+color = Color(0.19, 0.17, 0.22, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BlockRight" type="ColorRect" parent="World/Backdrop" unique_id=779322352]
+offset_left = 2460.0
+offset_top = 590.0
+offset_right = 3080.0
+offset_bottom = 950.0
+color = Color(0.17, 0.16, 0.2, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionWorld" type="Node2D" parent="World" unique_id=35324961]
+
+[node name="Ground" type="StaticBody2D" parent="World/CollisionWorld" unique_id=1067653313]
+position = Vector2(1600, 950)
+collision_mask = 0
+
+[node name="GroundCollision" type="CollisionShape2D" parent="World/CollisionWorld/Ground" unique_id=873235384]
+shape = SubResource("RectShape_ground")
+
+[node name="GroundVisual" type="ColorRect" parent="World/CollisionWorld/Ground" unique_id=1341812769]
+offset_left = -1600.0
+offset_top = -32.0
+offset_right = 1600.0
+offset_bottom = 32.0
+color = Color(0.22, 0.2, 0.18, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="GroundLine" type="ColorRect" parent="World/CollisionWorld/Ground" unique_id=937041469]
+offset_left = -1600.0
+offset_top = -34.0
+offset_right = 1600.0
+offset_bottom = -32.0
+color = Color(0.35, 0.3, 0.25, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="HubPlazaStrip" type="ColorRect" parent="World/CollisionWorld/Ground" unique_id=952037856]
+offset_left = -780.0
+offset_top = -24.0
+offset_right = 780.0
+offset_bottom = 6.0
+color = Color(0.3, 0.28, 0.25, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="HubPlazaLine" type="ColorRect" parent="World/CollisionWorld/Ground" unique_id=282404990]
+offset_left = -780.0
+offset_top = -26.0
+offset_right = 780.0
+offset_bottom = -24.0
+color = Color(0.45, 0.41, 0.34, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="InteractionTriggers" type="Node2D" parent="World" unique_id=436341534]
+
+[node name="ApartmentDoor" parent="World/InteractionTriggers" unique_id=288897473 instance=ExtResource("7_apartment_door")]
+position = Vector2(2840, 862)
+ThisDoorGoTo = "apartment"
+prompt_text = "[E] Enter Apartment"
+
+[node name="Entities" type="Node2D" parent="." unique_id=207546065]
+
+[node name="Player" parent="Entities" unique_id=1149802867 instance=ExtResource("2_player")]
+position = Vector2(1520, 880)
+
+[node name="NPCSpawnPoints" type="Node2D" parent="Entities" unique_id=1366586827]
+
+[node name="SpawnPoint_Gwendoline" type="Marker2D" parent="Entities/NPCSpawnPoints" unique_id=1095186258]
+position = Vector2(1180, 916)
+
+[node name="Gwendoline" parent="Entities/NPCSpawnPoints/SpawnPoint_Gwendoline" unique_id=1013980532 instance=ExtResource("6_npc")]
+character_id = "gwendoline"
+display_name = "Gwendoline (Gwen)"
+base_mood = 86.0
+palette_color = Color(0.2, 0.78, 0.76, 1)
+dialogue_series = PackedStringArray("greeting", "daily_smalltalk")
+show_interaction_splashart = true
+interaction_splashart = ExtResource("5_7wtdq")
+
+[node name="SpawnPoint_Patricia" type="Marker2D" parent="Entities/NPCSpawnPoints" unique_id=635772827]
+position = Vector2(1420, 916)
+
+[node name="Patricia" parent="Entities/NPCSpawnPoints/SpawnPoint_Patricia" unique_id=881704646 instance=ExtResource("6_npc")]
+character_id = "patricia"
+display_name = "Patricia (Paty)"
+base_mood = 74.0
+palette_color = Color(0.94, 0.88, 0.69, 1)
+dialogue_series = PackedStringArray("greeting", "daily_smalltalk")
+show_interaction_splashart = true
+interaction_splashart = ExtResource("6_chawn")
+
+[node name="SpawnPoint_Stephanie" type="Marker2D" parent="Entities/NPCSpawnPoints" unique_id=1173282165]
+position = Vector2(1680, 916)
+
+[node name="Stephanie" parent="Entities/NPCSpawnPoints/SpawnPoint_Stephanie" unique_id=439020731 instance=ExtResource("6_npc")]
+character_id = "stephanie"
+display_name = "Stephanie"
+base_mood = 58.0
+palette_color = Color(0.52, 0.14, 0.24, 1)
+dialogue_series = PackedStringArray("greeting", "daily_smalltalk")
+
+[node name="SpawnPoint_Ericka" type="Marker2D" parent="Entities/NPCSpawnPoints" unique_id=1243942887]
+position = Vector2(1940, 916)
+
+[node name="Ericka" parent="Entities/NPCSpawnPoints/SpawnPoint_Ericka" unique_id=1748476304 instance=ExtResource("6_npc")]
+character_id = "ericka"
+display_name = "Ericka"
+base_mood = 80.0
+palette_color = Color(0.95, 0.45, 0.62, 1)
+dialogue_series = PackedStringArray("greeting", "daily_smalltalk")
+show_interaction_splashart = true
+interaction_splashart = ExtResource("7_nhrjc")
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=598980715]
+limit_left = 0
+limit_top = 0
+limit_right = 3200
+limit_bottom = 1080
+script = ExtResource("8_camera_follow")
+target_path = NodePath("../Entities/Player")
+level_right = 3200.0
+deadzone_half_width = 120.0
+look_ahead_distance = 180.0
+look_ahead_smooth_speed = 7.0
+follow_smooth_speed = 9.0
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1378801971]
+visible = false
+
+[node name="HUD" parent="UILayer" unique_id=1164418608 instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="UILayer" unique_id=1694609992 instance=ExtResource("4_pause")]
+visible = false
+
+[node name="DialogueUI" parent="UILayer" unique_id=79751919 instance=ExtResource("5_dialogue")]

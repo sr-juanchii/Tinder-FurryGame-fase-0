@@ -1,0 +1,43 @@
+{
+	"_comment": "Hub base dialogue for Stephanie.",
+	"sequence_id": "greeting_stephanie",
+	"character_id": "stephanie",
+	"lines": [
+		{
+			"speaker": "Stephanie",
+			"text": "You are bold to walk right up to me."
+		},
+		{
+			"speaker": "you",
+			"text": "Choose your tone.",
+			"choices": [
+				{
+					"id": "steph_playful",
+					"text": "I had to. You looked interesting.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Stephanie smirks."}
+					]
+				},
+				{
+					"id": "steph_careful",
+					"text": "Sorry, I did not mean to interrupt.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "warning", "message": "Stephanie studies you in silence."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Stephanie",
+			"text": "Interesting is good. Keep talking.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Stephanie",
+			"text": "It is fine. Just do not disappear yet.",
+			"next_line": "end"
+		}
+	]
+}

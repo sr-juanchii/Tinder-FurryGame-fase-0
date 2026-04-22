@@ -1,0 +1,25 @@
+# Godot 4 specific ignores
+.godot/
+
+# Exported builds
+builds/
+export/
+
+# Imported files
+.import/
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE specific
+.vscode/
+.idea/
+*.code-workspace
+
+# Backup files
+*.bak
+*.tmp

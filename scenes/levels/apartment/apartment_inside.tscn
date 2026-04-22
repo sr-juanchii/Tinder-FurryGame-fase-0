@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://6qcppm5463jx"]
+
+[ext_resource type="Texture2D" uid="uid://bf136qr15by2l" path="res://assets/sprites/environment/apartment_inside/bg 02 00.png" id="1_pxgo3"]
+[ext_resource type="Script" uid="uid://ld2o5kabshcr" path="res://scenes/levels/apartment/apartment_inside.gd" id="1_room"]
+[ext_resource type="Texture2D" uid="uid://dxf4w1ypmobrk" path="res://assets/sprites/environment/apartment_inside/bg 02 1.png" id="2_d1jqk"]
+[ext_resource type="Texture2D" uid="uid://bimtuu7ssy7mn" path="res://assets/sprites/environment/apartment_inside/bg 02 3.png" id="3_chr6t"]
+[ext_resource type="Texture2D" uid="uid://cbdcy5tv76ix3" path="res://assets/sprites/environment/apartment_inside/bg 02 4.png" id="4_87gly"]
+[ext_resource type="Texture2D" uid="uid://dmh4gc5qc614u" path="res://assets/sprites/environment/apartment_inside/bg 02 2.png" id="5_41jmh"]
+[ext_resource type="PackedScene" uid="uid://cxrup15ke64ny" path="res://scenes/levels/apartment/doors.tscn" id="5_chr6t"]
+[ext_resource type="PackedScene" uid="uid://bfu1n3ijl0vk1" path="res://entities/player/player.tscn" id="6_43tvf"]
+[ext_resource type="Texture2D" uid="uid://b3u6lbkpytvop" path="res://assets/sprites/environment/apartment/BG01 (5).png" id="6_d1jqk"]
+[ext_resource type="Script" path="res://components/camera/camera_follow_2d.gd" id="7_camera_follow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chr6t"]
+size = Vector2(586.5, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1jqk"]
+size = Vector2(38.5, 163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87gly"]
+size = Vector2(22, 118)
+
+[node name="ApartmentInside" type="Node2D" unique_id=698901057]
+script = ExtResource("1_room")
+
+[node name="Bg0200" type="Sprite2D" parent="." unique_id=132535955]
+position = Vector2(320, -179)
+texture = ExtResource("1_pxgo3")
+
+[node name="Bg021" type="Sprite2D" parent="." unique_id=1414324462]
+position = Vector2(318, -178)
+texture = ExtResource("2_d1jqk")
+
+[node name="Bg023" type="Sprite2D" parent="." unique_id=685595356]
+position = Vector2(317, -178)
+texture = ExtResource("3_chr6t")
+
+[node name="Bg024" type="Sprite2D" parent="." unique_id=1658911865]
+position = Vector2(318, -178)
+texture = ExtResource("4_87gly")
+
+[node name="Doors" parent="." unique_id=552990512 instance=ExtResource("5_chr6t")]
+position = Vector2(278, -150)
+
+[node name="Player" parent="." unique_id=1343842081 instance=ExtResource("6_43tvf")]
+z_index = 2
+position = Vector2(213, -128)
+
+[node name="GameCamera" type="Camera2D" parent="."]
+current = true
+position_smoothing_enabled = false
+script = ExtResource("7_camera_follow")
+target_path = NodePath("../Player")
+level_left = 0.0
+level_right = 640.0
+level_top = -360.0
+level_bottom = 0.0
+deadzone_half_width = 48.0
+look_ahead_distance = 64.0
+look_ahead_smooth_speed = 8.0
+follow_smooth_speed = 10.0
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=420581441]
+position = Vector2(341, 239)
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=268608782]
+visible = false
+texture = ExtResource("6_d1jqk")
+region_enabled = true
+region_rect = Rect2(42, 235, 598, 9)
+
+[node name="Sprite2D5" type="Sprite2D" parent="Floor" unique_id=459451048]
+position = Vector2(-22, -417)
+texture = ExtResource("5_41jmh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1432811865]
+position = Vector2(-23.25, -353)
+shape = SubResource("RectangleShape2D_chr6t")
+
+[node name="f" type="CollisionShape2D" parent="Floor" unique_id=917157101]
+z_index = 1
+position = Vector2(250.75, -438.5)
+shape = SubResource("RectangleShape2D_d1jqk")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=1905860769]
+position = Vector2(-308, -416)
+shape = SubResource("RectangleShape2D_87gly")

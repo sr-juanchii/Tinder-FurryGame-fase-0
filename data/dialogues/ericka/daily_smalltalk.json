@@ -1,0 +1,43 @@
+{
+	"_comment": "Daily follow-up dialogue for Ericka in hub.",
+	"sequence_id": "daily_smalltalk_ericka",
+	"character_id": "ericka",
+	"lines": [
+		{
+			"speaker": "Ericka",
+			"text": "There you are. Ready to move or talk first?"
+		},
+		{
+			"speaker": "you",
+			"text": "Choose your pace.",
+			"choices": [
+				{
+					"id": "ericka_move",
+					"text": "Let us do a quick run.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Ericka gets fired up."}
+					]
+				},
+				{
+					"id": "ericka_chat",
+					"text": "Let us catch up first.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Ericka slows down and listens."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Ericka",
+			"text": "That is what I like to hear.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Ericka",
+			"text": "Cool. You lead this time.",
+			"next_line": "end"
+		}
+	]
+}

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dt02sxwjf236k"]
+
+[ext_resource type="Script" uid="uid://ds5p1jhqwmd5c" path="res://scenes/levels/apartment/doors.gd" id="1_door_script"]
+[ext_resource type="Texture2D" uid="uid://sgykat1et3xg" path="res://assets/sprites/environment/apartment/animations/close 1.png" id="2_close_1"]
+[ext_resource type="Texture2D" uid="uid://dk5wo65tw2jmd" path="res://assets/sprites/environment/apartment/animations/close 2.png" id="3_close_2"]
+[ext_resource type="Texture2D" uid="uid://djw3dvxlnkfp3" path="res://assets/sprites/environment/apartment/animations/close 3.png" id="4_close_3"]
+[ext_resource type="Texture2D" uid="uid://cu5nulqlexoxu" path="res://assets/sprites/environment/apartment/animations/close 4.png" id="5_close_4"]
+[ext_resource type="Texture2D" uid="uid://bd0fk0y2neymf" path="res://assets/sprites/environment/apartment/animations/open 1.png" id="6_open_1"]
+[ext_resource type="Texture2D" uid="uid://cmc3s2p5w2bo6" path="res://assets/sprites/environment/apartment/animations/open 2.png" id="7_open_2"]
+[ext_resource type="Texture2D" uid="uid://brsoddk32oxwl" path="res://assets/sprites/environment/apartment/animations/open 3.png" id="8_open_3"]
+[ext_resource type="Texture2D" uid="uid://cx8nxceekbmii" path="res://assets/sprites/environment/apartment/animations/open 4.png" id="9_open_4"]
+[ext_resource type="Texture2D" uid="uid://bmrg7im3lek08" path="res://assets/sprites/environment/apartment/animations/open 5.png" id="10_open_5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_apartment_door"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_close_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_close_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_close_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_close_4")
+}],
+"loop": false,
+"name": &"closeddoor",
+"speed": 14.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_open_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_open_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_open_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_open_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_open_5")
+}],
+"loop": false,
+"name": &"openeddoor",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apartment_door"]
+size = Vector2(42, 59.5)
+
+[node name="Doors" type="Area2D" unique_id=2073540247 node_paths=PackedStringArray("Door_Animation") groups=["puertas"]]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_door_script")
+ThisDoorGoTo = "apartment_inside"
+Door_Animation = NodePath("Door_Animation")
+
+[node name="Door_Animation" type="AnimatedSprite2D" parent="." unique_id=1268813135]
+sprite_frames = SubResource("SpriteFrames_apartment_door")
+animation = &"closeddoor"
+frame = 3
+
+[node name="CollisionDoor" type="CollisionShape2D" parent="." unique_id=1409745715]
+position = Vector2(0, 2.25)
+shape = SubResource("RectangleShape2D_apartment_door")
+debug_color = Color(0.39215687, 0.11372549, 1, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

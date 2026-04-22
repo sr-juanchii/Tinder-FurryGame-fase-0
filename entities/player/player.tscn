@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bfu1n3ijl0vk1"]
+
+[ext_resource type="Script" uid="uid://djl2ahdxee4td" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="SpriteFrames" uid="uid://bj2bk064duen4" path="res://assets/sprites/characters/player/player_frames.tres" id="2_bls4j"]
+[ext_resource type="Script" uid="uid://b7d6070hi62lk" path="res://components/movement/movement_componente_2D.gd" id="3_bls4j"]
+[ext_resource type="Script" uid="uid://bn7iwcnewhp5a" path="res://components/state_machine/state_machine.gd" id="10_yqrof"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fkugw"]
+radius = 6.0
+height = 40.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8fjmc"]
+radius = 57.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1954072597]
+collision_layer = 2
+script = ExtResource("1_symyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=195960777]
+shape = SubResource("CapsuleShape2D_fkugw")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1457142214]
+
+[node name="Render" type="Node2D" parent="Visual" unique_id=1979504234]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual/Render" unique_id=167900416]
+sprite_frames = ExtResource("2_bls4j")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -22)
+
+[node name="Components" type="Node" parent="." unique_id=252771077]
+
+[node name="MovementComponent2D" type="Node" parent="Components" unique_id=28470375]
+script = ExtResource("3_bls4j")
+metadata/_custom_type_script = "uid://b7d6070hi62lk"
+
+[node name="StateMachine" type="Node" parent="Components" unique_id=723320615]
+script = ExtResource("10_yqrof")
+metadata/_custom_type_script = "uid://bn7iwcnewhp5a"
+
+[node name="Interaction" type="Node2D" parent="." unique_id=1286311682]
+
+[node name="InteractionArea" type="Area2D" parent="Interaction" unique_id=724036911]
+collision_layer = 2
+collision_mask = 40
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interaction/InteractionArea" unique_id=1958489336]
+position = Vector2(0, -20)
+shape = SubResource("CircleShape2D_8fjmc")

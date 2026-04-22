@@ -1,0 +1,43 @@
+{
+	"_comment": "Daily follow-up dialogue for Gwendoline in hub.",
+	"sequence_id": "daily_smalltalk_gwendoline",
+	"character_id": "gwendoline",
+	"lines": [
+		{
+			"speaker": "Gwendoline",
+			"text": "Good to see you again. Did you sleep well?"
+		},
+		{
+			"speaker": "you",
+			"text": "How do you respond?",
+			"choices": [
+				{
+					"id": "gwen_rested",
+					"text": "Yeah, I feel amazing today.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Gwendoline seems relieved."}
+					]
+				},
+				{
+					"id": "gwen_tired",
+					"text": "Not really, but I will recover.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Gwendoline suggests a quiet break."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Gwendoline",
+			"text": "Nice. Let us make this a good day.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Gwendoline",
+			"text": "Take it easy then. I will be nearby.",
+			"next_line": "end"
+		}
+	]
+}

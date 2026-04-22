@@ -1,0 +1,43 @@
+{
+	"_comment": "Diálogo de primer encuentro con Alex. Se implementa en FASE 6.",
+	"sequence_id": "greeting_alex",
+	"character_id": "alex",
+	"lines": [
+		{
+			"speaker": "Alex",
+			"text": "Hey, I was hoping to run into you today."
+		},
+		{
+			"speaker": "you",
+			"text": "What should we do first?",
+			"choices": [
+				{
+					"id": "alex_positive",
+					"text": "Let's grab a snack and talk.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Alex smiles. Great start."}
+					]
+				},
+				{
+					"id": "alex_neutral",
+					"text": "I am just exploring the area.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Alex keeps things casual."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Alex",
+			"text": "Perfect. I like your energy.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Alex",
+			"text": "No worries. We can talk another time.",
+			"next_line": "end"
+		}
+	]
+}

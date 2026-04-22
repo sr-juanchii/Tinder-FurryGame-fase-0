@@ -1,0 +1,43 @@
+{
+	"_comment": "Diálogo de primer encuentro con Ryu. Se implementa en FASE 6.",
+	"sequence_id": "greeting_ryu",
+	"character_id": "ryu",
+	"lines": [
+		{
+			"speaker": "Ryu",
+			"text": "You walk light. I barely heard you coming."
+		},
+		{
+			"speaker": "you",
+			"text": "Your move?",
+			"choices": [
+				{
+					"id": "ryu_confident",
+					"text": "Then I should challenge you to a race.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Ryu grins. He likes bold moves."}
+					]
+				},
+				{
+					"id": "ryu_calm",
+					"text": "I prefer a quiet walk and a good chat.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "info", "message": "Ryu nods, still studying you."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Ryu",
+			"text": "Now that sounds interesting. You are on.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Ryu",
+			"text": "Quiet works too. Let us keep walking.",
+			"next_line": "end"
+		}
+	]
+}

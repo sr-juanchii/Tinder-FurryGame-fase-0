@@ -1,0 +1,43 @@
+{
+	"_comment": "Daily follow-up dialogue for Stephanie in hub.",
+	"sequence_id": "daily_smalltalk_stephanie",
+	"character_id": "stephanie",
+	"lines": [
+		{
+			"speaker": "Stephanie",
+			"text": "You came back. I respect consistency."
+		},
+		{
+			"speaker": "you",
+			"text": "How do you answer?",
+			"choices": [
+				{
+					"id": "steph_direct",
+					"text": "I like talking to you, that is all.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Stephanie approves the honesty."}
+					]
+				},
+				{
+					"id": "steph_deflect",
+					"text": "I just got lucky running into you.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "warning", "message": "Stephanie is not fully convinced."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Stephanie",
+			"text": "Good. Keep that energy.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Stephanie",
+			"text": "Maybe. Still, this was interesting.",
+			"next_line": "end"
+		}
+	]
+}

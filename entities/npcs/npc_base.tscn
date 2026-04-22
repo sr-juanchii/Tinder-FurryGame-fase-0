@@ -1,0 +1,76 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://entities/npcs/npc_base.gd" id="1_npc"]
+[ext_resource type="Script" path="res://components/expression/expression_component.gd" id="2_expr"]
+[ext_resource type="Script" path="res://components/stats/stats_component.gd" id="3_stats"]
+[ext_resource type="FontFile" uid="uid://bllbt7etgrnfx" path="res://assets/fonts/echotun.otf" id="4_font"]
+
+[sub_resource type="RectangleShape2D" id="RectShape_body"]
+size = Vector2(30, 58)
+
+[sub_resource type="CircleShape2D" id="CircleShape_interact"]
+radius = 80.0
+
+[node name="NPCBase" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_npc")
+character_id = ""
+display_name = ""
+expression_component_path = NodePath("Visual/Render/ExpressionComponent")
+stats_component_path = NodePath("Components/StatsComponent")
+interaction_zone_path = NodePath("InteractionZone")
+name_label_path = NodePath("Visual/UI/NameLabel")
+body_sprite_path = NodePath("Visual/Render/Body")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectShape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Render" type="Node2D" parent="Visual"]
+
+[node name="Body" type="AnimatedSprite2D" parent="Visual/Render"]
+position = Vector2(0, -32)
+
+[node name="ExpressionComponent" type="Node2D" parent="Visual/Render"]
+script = ExtResource("2_expr")
+
+[node name="Neutral" type="AnimatedSprite2D" parent="Visual/Render/ExpressionComponent"]
+position = Vector2(0, -32)
+
+[node name="Happy" type="AnimatedSprite2D" parent="Visual/Render/ExpressionComponent"]
+position = Vector2(0, -32)
+
+[node name="Sad" type="AnimatedSprite2D" parent="Visual/Render/ExpressionComponent"]
+position = Vector2(0, -32)
+
+[node name="Surprised" type="AnimatedSprite2D" parent="Visual/Render/ExpressionComponent"]
+position = Vector2(0, -32)
+
+[node name="UI" type="Node2D" parent="Visual"]
+
+[node name="NameLabel" type="Label" parent="Visual/UI"]
+offset_left = -60.0
+offset_top = -80.0
+offset_right = 60.0
+offset_bottom = -60.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 16
+text = "NPC"
+horizontal_alignment = 1
+
+[node name="Components" type="Node" parent="."]
+
+[node name="StatsComponent" type="Node" parent="Components"]
+script = ExtResource("3_stats")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+shape = SubResource("CircleShape_interact")

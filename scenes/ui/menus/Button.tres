@@ -1,0 +1,23 @@
+[gd_resource type="Theme" format=3 uid="uid://c6fo8521bnwi6"]
+
+[ext_resource type="FontFile" uid="uid://cspucuu61fsgl" path="res://assets/fonts/Windows Regular.ttf" id="1_8bw6h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y4aia"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jk7nv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dhmlp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ykpw6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h4dpu"]
+
+[resource]
+Button/constants/outline_size = 10
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("1_8bw6h")
+Button/styles/disabled = SubResource("StyleBoxEmpty_y4aia")
+Button/styles/focus = SubResource("StyleBoxEmpty_jk7nv")
+Button/styles/hover = SubResource("StyleBoxEmpty_dhmlp")
+Button/styles/normal = SubResource("StyleBoxEmpty_ykpw6")
+Button/styles/pressed = SubResource("StyleBoxEmpty_h4dpu")

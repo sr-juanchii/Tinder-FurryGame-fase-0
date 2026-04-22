@@ -1,0 +1,43 @@
+{
+	"_comment": "Diálogo de primer encuentro con Elena. Se implementa en FASE 6.",
+	"sequence_id": "greeting_elena",
+	"character_id": "elena",
+	"lines": [
+		{
+			"speaker": "Elena",
+			"text": "You made it. I thought you might be late."
+		},
+		{
+			"speaker": "you",
+			"text": "How do you reply?",
+			"choices": [
+				{
+					"id": "elena_playful",
+					"text": "I would never keep you waiting.",
+					"next_line": 2,
+					"consequences": [
+						{"type": "notification", "level": "success", "message": "Elena laughs softly."}
+					]
+				},
+				{
+					"id": "elena_brief",
+					"text": "Traffic was rough, but I am here.",
+					"next_line": 3,
+					"consequences": [
+						{"type": "notification", "level": "warning", "message": "Elena raises an eyebrow."}
+					]
+				}
+			]
+		},
+		{
+			"speaker": "Elena",
+			"text": "Good answer. Let's make this fun.",
+			"next_line": "end"
+		},
+		{
+			"speaker": "Elena",
+			"text": "Fair enough. Let's reset and start fresh.",
+			"next_line": "end"
+		}
+	]
+}
